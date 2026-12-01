@@ -188,3 +188,9 @@ li.has-flag { list-style: none; }
 /* Numbered steps in service page sections (1 December 2026). */
 .house-split-copy ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 var(--s-3); display: grid; gap: .6em; }
 .house-split-copy ol li::marker { color: var(--amber); font-weight: 700; }
+
+/* Branch locator: areas each branch looks after */
+.served-groups { display: grid; gap: 24px 40px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.served-group h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.served-group p { margin: 0; line-height: 1.9; color: var(--muted); }
+.served-group a { white-space: nowrap; }
