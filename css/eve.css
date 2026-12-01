@@ -160,3 +160,32 @@ h3 { line-height: 1.25; }
   .e-dock .btn { flex: 1; justify-content: center; }
   .chat-launcher { bottom: 84px !important; }
 }
+
+/* ---------- UK coverage: figure, branch list and pinned map ---------- */
+.e-map-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 860px) { .e-map-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; } }
+.e-map h2 { margin: 6px 0 10px; }
+.e-map-figure { color: var(--amber); font-size: 1.5em; line-height: 1; }
+.e-map-intro { color: var(--muted); margin: 0 0 18px; max-width: 440px; }
+.e-map-list { max-width: 380px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.e-map-list summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.e-map-list summary::-webkit-details-marker { display: none; }
+.e-map-list summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform 0.2s; }
+.e-map-list[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.e-map-list ul { list-style: none; margin: 0; padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+.e-map-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.e-map-list li:last-child { border-bottom: 0; }
+.e-map-list li::before { display: none; }
+.e-map-list a { color: var(--ink-strong); }
+.e-map-tel { color: var(--muted) !important; white-space: nowrap; text-decoration: none; }
+.e-map-more { margin: 16px 0 0; }
+.e-map-figure-wrap { margin: 0; }
+.e-map-figure-wrap svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.e-land { fill: #D9D6D2; stroke: #fff; stroke-width: 0.8; }
+.e-land--ie { fill: #ECE9E5; }
+.e-pin-shape { fill: var(--amber); stroke: #fff; stroke-width: 1.4; }
+.e-pin-hole { fill: #fff; }
+.e-pin-halo { fill: var(--amber); opacity: 0; transition: opacity 0.2s; }
+.e-pin:hover .e-pin-halo, .e-pin:focus-visible .e-pin-halo { opacity: 0.2; }
+.e-pin:hover .e-pin-shape, .e-pin:focus-visible .e-pin-shape { fill: var(--ink-strong); }
+.e-form-band a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
