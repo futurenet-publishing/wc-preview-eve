@@ -1,0 +1,190 @@
+:root {
+  /* White & Company, v5 (30 Nov 2026): the darker red is the main colour (bands, footer accents, buttons),
+     charcoal for text, warm white and pale stone backgrounds. Kept away from navy on purpose. */
+  --amber: #C4161C;          /* button and accent red */
+  --amber-hover: #A51217;
+  --amber-press: #8E0F14;
+  --amber-tint: #FBEDEC;
+  --scarlet: #C4161C;
+  --violet: #1C1C1C;         /* charcoal: text, hero shading, small dark details */
+  --ink-strong: #1C1C1C;     /* headings */
+  --deep-red: #7F1015;       /* the main colour: dark bands (reviews, how a move works, branch label) */
+  --alabaster: #F6F3F1;      /* pale stone section background */
+  --snow: #FFFFFF;
+  --line: #E9E3E0;
+  --muted: #5F5F63;
+  --overlay: rgba(18, 18, 18, 0.72);
+  --overlay-soft: rgba(18, 18, 18, 0.18);
+  --yellow: var(--amber);
+  --yellow-hover: var(--amber-hover);
+  --stack-offset: 0px;
+  --r-card: 20px;
+  --shadow-card: 0 2px 6px rgba(28, 28, 28, 0.05), 0 18px 40px -14px rgba(28, 28, 28, 0.18);
+  --shadow-lift: 0 24px 60px -20px rgba(28, 28, 28, 0.28);
+  --font-display: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --font-ui: "Inter", "Segoe UI", Arial, sans-serif;
+}
+body { color: #3A3A3D; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; color: var(--ink-strong); }
+.section--dark h1, .section--dark h2, .section--dark h3, .on-dark h1, .on-dark h2, .on-dark h3, .hero h1, .r-hero h1 { color: #fff; }
+.lede, .sec-intro { font-family: var(--font-ui); }
+::selection { background: var(--amber); color: #fff; }
+
+/* White text on the red (buttons and small marks) */
+.btn-primary,
+.cookie .btn-primary,
+.btn-yellow,
+.btn-primary:hover,
+.btn-yellow:hover,
+.form-success h3::before,
+.stat dd::after,
+.r-box li::before,
+.r-chips li a:hover,
+.section--dark .r-storage a.arrow-link:hover,
+.r-storage.on-dark a.arrow-link:hover,
+.r-dot[aria-current="true"]::before,
+.r-arrow:hover,
+.acc-icon,
+.acc-item.is-open .acc-icon span,
+.history-pill--now,
+.chat-launcher-icon,
+.call-fab-btn,
+.cookie .btn-primary:hover,
+.time-dot { color: #fff; }
+
+/* Buttons: pill shaped, soft shadow */
+.btn { border-radius: 999px; }
+.btn-primary { box-shadow: 0 8px 20px -8px rgba(212, 56, 44, 0.55); }
+
+/* Service and photo cards: white captions with navy text instead of solid red */
+.r-svc-cap, .photo-card-body { background: #fff; color: var(--ink-strong); }
+.r-svc-cap *, .photo-card-body * { color: inherit; }
+.r-svc-line, .photo-card-body p { color: var(--muted); }
+.r-svc-num, .r-svc-go { color: var(--amber); }
+.r-svc, .photo-card { box-shadow: var(--shadow-card); border-radius: var(--r-card); }
+
+/* Cards and photos: soft shadows, no red offsets */
+.split-photo::before, .r-stack::before { display: none; }
+.enquiry.hero-choice, .js .enquiry.hero-choice, .js .enquiry.hero-choice.is-chosen { box-shadow: var(--shadow-lift); }
+.split-card, .history-photo { box-shadow: var(--shadow-card); }
+.r-plate { box-shadow: none; }
+
+/* "How a move works": navy band, white text, red step markers */
+.section--dark, .r-process, .r-reviews { background-color: var(--deep-red); }
+.r-process, .r-step-word, .r-step h3 { color: #fff; }
+.r-step p { color: rgba(255, 255, 255, 0.78); }
+.r-step:not(:last-child)::after { background: rgba(255, 255, 255, 0.3); }
+.r-step-next { background: #fff; color: var(--deep-red); }
+
+/* Key figures: navy, a touch smaller so "In-house" stays on one line */
+.r-stat dd.r-stat-value, .r-stat dd:not(.r-stat-blurb) { color: var(--amber); font-size: clamp(2.1rem, 3.2vw, 2.75rem); letter-spacing: -0.02em; }
+.r-stat-tag { color: var(--amber); }
+
+/* Branch ticker: pale band, navy text */
+.r-ticker { background: var(--alabaster); color: var(--ink-strong); }
+.r-ticker-label { background: var(--deep-red); color: #fff; }
+
+/* Long guide sections (country and service pages) read left-aligned; short centred intros stay centred. */
+.wrap--prose.prose,
+.wrap--prose.prose h2,
+.wrap--prose.prose h3 { text-align: left; }
+.wrap--prose.prose ul,
+.wrap--prose.prose ol { width: auto; margin-inline: 0; }
+
+/* Footer: charcoal */
+.site-footer { background: #1C1C1C; }
+.cookie { background: #1C1C1C; }
+
+/* Trustpilot reviews band (deep red): green Trustpilot stars, white cards */
+.r-reviews .review-card .stars, .review-card .stars { color: #00B67A; }
+.r-reviews .review-card .stars path { stroke: none; }
+.r-reviews .r-rating-score { color: #fff; }
+
+/* Hero: three choices side by side on wide screens (form, AI assistant, branch finder) */
+@media (min-width: 900px) { .hero-choice .talk-grid.hero-choice-cards { grid-template-columns: repeat(3, 1fr); } }
+
+/* Home hero with the enquiry form on the right */
+.r-hero-copy--form > .r-hero-grid { width: 100%; max-width: none; }
+.r-hero-grid { display: grid; gap: 28px; align-items: center; }
+.r-hero-text > * { max-width: 620px; }
+@media (min-width: 1000px) { .r-hero-grid { grid-template-columns: minmax(0, 1fr) 440px; gap: 48px; } }
+.r-hero-form { background: #fff; color: var(--ink-strong); border-radius: var(--r-card); padding: 24px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.5); }
+.r-hero-form-kicker { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.r-hero .r-hero-form-title { margin: 4px 0 2px; font-size: 1.45rem; color: var(--ink-strong); }
+.r-hero-form-text { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
+.r-hero-form .hero-form-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+.r-hero-form .hero-form-grid > .field { grid-column: auto; }
+.r-hero-form .hero-form-grid > .span-2, .r-hero-form .hero-form-grid > .span-3, .r-hero-form .hero-form-grid > .hero-submit { grid-column: 1 / -1; }
+.r-hero-form .hero-submit .btn { width: 100%; justify-content: center; }
+.r-hero-form .field label { color: var(--ink-strong); }
+.r-hero-form .consent span { font-size: 0.82rem; color: var(--muted); }
+.r-hero-form .form-success h3 { color: var(--ink-strong); }
+.r-hero-form .form-success p { color: var(--muted); }
+@media (min-width: 900px) { .hero-choice .talk-grid.hero-choice-cards--two { grid-template-columns: repeat(2, 1fr); } }
+.r-hero-copy--form .r-hero-text > *, .r-hero-copy--form .lede { width: auto; max-width: 600px; }
+.r-hero-copy--form h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
+.r-hero-form .field label { font-size: 0.85rem; margin-bottom: 4px; }
+.r-hero-form input:not([type="checkbox"]), .r-hero-form select, .r-hero-form textarea { min-height: 44px; padding-block: 8px; }
+.r-hero-form .hero-form-grid { gap: 8px 10px; }
+
+/* Accreditation logos under the hero choices */
+.hero-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 48px; padding-block: 28px 8px; }
+.hero-logos img { height: 64px; width: auto; object-fit: contain; }
+
+/* Everything centred: rows with fewer items than columns sit in the middle */
+.card-grid.post-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; }
+.r-stats--rich { grid-template-columns: repeat(auto-fit, minmax(200px, 260px)) !important; justify-content: center; }
+.r-stats:not(.r-stats--rich) { grid-template-columns: repeat(auto-fit, minmax(160px, 220px)) !important; justify-content: center; }
+.talk-grid { justify-content: center; }
+/* Place grids (popular places, nearby branches): a short last row sits in the middle */
+@media (min-width: 720px) {
+  .town-grid:not(.loc-drop > .town-grid) { display: flex; flex-wrap: wrap; justify-content: center; }
+  .town-grid:not(.loc-drop > .town-grid) > * { flex: 0 1 calc((100% - 54px) / 4); min-width: 0; }
+}
+.hero-logos a { display: inline-flex; transition: transform 0.2s; }
+.hero-logos a:hover { transform: translateY(-2px); }
+
+/* "Moving abroad" menu: European, International and More countries */
+.mega-groups { display: grid; gap: 20px 32px; }
+@media (min-width: 1000px) { .mega-groups { grid-template-columns: 1fr 1fr 1.6fr; } }
+.mega-group-title { display: block; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--ink-strong); text-decoration: none; }
+a.mega-group-title:hover { color: var(--amber); }
+.mega-group-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mega-group-links a { display: block; padding: 6px 8px; margin-inline: -8px; border-radius: 8px; color: #3A3A3D; text-decoration: none; font-size: 0.95rem; }
+.mega-group-links a:hover { background: var(--amber-tint); color: var(--amber); }
+.mega-group--more .mega-group-links { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+.mega-group--more .mega-group-links a { font-size: 0.88rem; padding-block: 4px; }
+@media (max-width: 999px) { .mega-group--more .mega-group-links { grid-template-columns: 1fr 1fr; } }
+.site-header .site-nav .mega-group-title { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--ink-strong); letter-spacing: -0.01em; }
+.site-header .site-nav a.mega-group-title:hover { color: var(--amber); }
+
+/* Country flags next to country links */
+img.flag { display: inline-block; width: 20px; height: 15px; margin-right: 8px; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); object-fit: cover; flex: none; }
+.mega-group-links a { display: flex; align-items: center; }
+.dest-copy strong img.flag { width: 24px; height: 18px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.dest-more a { display: inline-flex; align-items: center; }
+.dest-more a img.flag { margin-right: 6px; }
+.site-footer img.flag { width: 16px; height: 12px; margin-right: 5px; }
+li.has-flag::before { content: none !important; }
+li.has-flag { list-style: none; }
+/* Place cards: a flag replaces the bullet; a short last row of cards sits in the middle */
+.place-card li:has(> img.flag, > a > img.flag)::before { content: none; display: none; }
+.place-card li:has(> img.flag, > a > img.flag) { padding-left: 0; }
+@media (min-width: 720px) {
+  .place-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .place-grid > .place-card { flex: 0 1 calc((100% - var(--s-4)) / 2); }
+}
+.dest-more a.dest-all { background: transparent; border-color: transparent; color: var(--amber); font-weight: 600; }
+/* FAQ library topic cards: an odd last card sits in the middle */
+@media (min-width: 720px) {
+  .faq-topic-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
+  .faq-topic-grid > .faq-topic-card { flex: 0 1 calc((100% - 16px) / 2); }
+}
+/* Wide comparison tables scroll inside their own box on phones, instead of widening the page */
+@media (max-width: 719px) {
+  .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Numbered steps in service page sections (1 December 2026). */
+.house-split-copy ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 var(--s-3); display: grid; gap: .6em; }
+.house-split-copy ol li::marker { color: var(--amber); font-weight: 700; }

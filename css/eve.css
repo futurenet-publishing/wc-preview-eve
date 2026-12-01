@@ -1,0 +1,162 @@
+/* White & Company, Eve's direction (1 December 2026). Loads after wc.css and retunes it to the style of Eve's
+   Valued Partner Network page: Bookman (regular italic) headings, Onest for everything else, the brand red
+   #AB1F25, near-black #161616, warm off-white #FAF8F5, cards with hairlines instead of shadows, a calmer and
+   narrower layout. Bookman is the free TeX Gyre Bonum copy (GUST Font License, /fonts/GUST-FONT-LICENSE.txt);
+   a visitor's own Bookman Old Style is used first if they have it. */
+
+@font-face {
+  font-family: "WC Bookman";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Bookman Old Style Italic"), local("BookmanOldStyle-Italic"), url("/wc-preview-eve/fonts/texgyrebonum-italic.otf") format("opentype");
+}
+
+:root {
+  --amber: #AB1F25;
+  --amber-hover: #931A1F;
+  --amber-press: #7C161A;
+  --amber-tint: #F8ECEC;
+  --scarlet: #AB1F25;
+  --violet: #161616;
+  --ink-strong: #161616;
+  --deep-red: #161616;       /* dark bands are near-black in Eve's design; red is kept for buttons and figures */
+  --alabaster: #FAF8F5;
+  --snow: #FFFFFF;
+  --line: #ECE7E1;
+  --line-strong: #DDD6CE;
+  --muted: #636B75;
+  --font-display: "WC Bookman", "Bookman Old Style", "URW Bookman", Georgia, serif;
+  --font-ui: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --step-h1: clamp(2.4rem, 4.4vw, 3.4rem);
+  --step-h2: clamp(1.85rem, 2.7vw, 2.45rem);
+  --step-title: clamp(1.45rem, 2vw, 1.75rem);
+  --step-h3: 1.3rem;
+  --step-lede: clamp(1.05rem, 1.3vw, 1.18rem);
+  --step-body: 1rem;
+  --r-card: 14px;
+  --r-btn: 12px;
+  --content: 1180px;
+  --shadow-card: none;
+  --shadow-lift: none;
+}
+
+body { font-family: var(--font-ui); color: #2B2B2E; line-height: 1.7; }
+
+/* Headings: Bookman regular italic, never bold */
+h1, h2, h3, .r-hero-form-title, .r-svc-cap h3, .photo-card-body h3, .talk-card strong, .review-card h3, .acc-q, .faq-topic-card strong,
+.r-stat dd.r-stat-value, .r-stat dd:not(.r-stat-blurb), .stat dd {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+h1 { font-size: var(--step-h1); line-height: 1.1; }
+h2 { font-size: var(--step-h2); line-height: 1.15; }
+h3 { line-height: 1.25; }
+.lede, .sec-intro, p, li, label, input, select, textarea, .btn { font-family: var(--font-ui); }
+
+/* Eyebrows: small red capitals, no diamond */
+.eyebrow, .talk-kicker, .r-intro-eyebrow, .r-hero-form-kicker, .r-stat-tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.eyebrow::before, .talk-kicker::before, .r-intro-eyebrow::before { display: none !important; }
+.on-dark .eyebrow, .section--dark .eyebrow { color: #F2A9AC; }
+
+/* Buttons: squarer corners, flat */
+.btn { border-radius: var(--r-btn); box-shadow: none !important; font-weight: 600; letter-spacing: 0; }
+.btn-primary { background: var(--amber); border-color: var(--amber); }
+.btn-primary:hover { background: var(--amber-hover); border-color: var(--amber-hover); }
+
+/* Cards: white, hairline border, no shadow */
+.r-svc, .photo-card, .talk-card, .review-card, .split-card, .post-card, .card, .faq-topic-card, .town-card, .place-card, .r-stat, .enquiry.hero-choice {
+  border-radius: var(--r-card);
+  box-shadow: none !important;
+}
+.r-svc, .photo-card, .talk-card, .post-card, .card, .town-card, .place-card { border: 1px solid var(--line); }
+
+/* Bands: white, warm off-white, near-black */
+.section--off, .r-ticker { background: var(--alabaster); }
+.section--dark, .r-process, .r-reviews, .site-footer, .cookie { background-color: #161616; }
+.r-ticker-label { background: var(--amber); }
+
+/* Figures: red Bookman italic */
+.r-stat dd.r-stat-value, .r-stat dd:not(.r-stat-blurb) { color: var(--amber); font-size: clamp(2rem, 3vw, 2.6rem); }
+
+/* ---------- Home hero, Eve style: full photo, dark shade, one narrow centred column ---------- */
+.e-hero { position: relative; min-height: clamp(560px, 86vh, 820px); display: grid; align-items: end; color: #fff; overflow: hidden; background: #161616; }
+.e-hero-media, .e-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.e-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 22, 22, 0.72) 0%, rgba(22, 22, 22, 0.25) 38%, rgba(22, 22, 22, 0.35) 62%, rgba(22, 22, 22, 0.88) 100%); }
+.e-hero-copy { position: relative; width: min(560px, calc(100% - 32px)); margin: 0 auto; padding: 120px 0 64px; display: grid; gap: 14px; }
+.e-hero-copy .eyebrow { color: #fff; opacity: 0.9; }
+.e-hero h1 { color: #fff; margin: 0; }
+.e-hero .lede { color: rgba(255, 255, 255, 0.9); margin: 0; font-size: 1.05rem; }
+.e-hero-cta { display: grid; gap: 10px; margin-top: 18px; }
+.e-hero-cta .btn { width: 100%; justify-content: center; padding-block: 14px; }
+.e-hero-cta a.e-hero-call { color: #fff; text-align: center; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Heritage pair: 1871 and today ---------- */
+.e-heritage .e-heritage-grid { display: grid; gap: 20px; }
+@media (min-width: 760px) { .e-heritage .e-heritage-grid { grid-template-columns: 1fr 1fr; } }
+.e-era { position: relative; padding-top: 18px; }
+.e-era-pill { position: absolute; top: 0; left: 0; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #161616; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.e-era-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.e-era--now .e-era-pill { background: var(--amber); }
+.e-era-card { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; background: #fff; }
+.e-era-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.e-era--then img { filter: grayscale(1) contrast(1.05); }
+.e-era-body { padding: 18px 20px 22px; }
+.e-era-body h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--muted); }
+.e-era-body p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+/* ---------- Enquiry form on a dark band ---------- */
+.e-form-band { background: #161616; color: #fff; }
+.e-form-band .wrap { max-width: 720px; }
+.e-form-band h2 { color: #fff; }
+.e-form-band .sec-intro { color: rgba(255, 255, 255, 0.72); }
+.e-form-band .r-hero-form { background: transparent; box-shadow: none; padding: 0; color: #fff; }
+.e-form-band .r-hero-form-kicker, .e-form-band .r-hero-form-title, .e-form-band .r-hero-form-text { display: none; }
+.e-form-band .field label, .e-form-band .consent span { color: rgba(255, 255, 255, 0.85); }
+.e-form-band input, .e-form-band select, .e-form-band textarea { background: #fff; border-radius: 8px; }
+.e-form-band .hero-submit .btn { width: 100%; justify-content: center; }
+.e-form-band .hero-form-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.e-form-band .hero-form-grid > .span-2, .e-form-band .hero-form-grid > .span-3, .e-form-band .hero-form-grid > .hero-submit { grid-column: 1 / -1; }
+@media (max-width: 600px) { .e-form-band .hero-form-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Bar fixed to the bottom of the screen: survey and call ---------- */
+.e-dock { position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 140%); z-index: 60; display: flex; gap: 8px; padding: 6px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35); transition: transform 0.3s ease; }
+.e-dock.is-shown { transform: translate(-50%, 0); }
+.e-dock .btn { padding: 10px 18px; font-size: 0.9rem; white-space: nowrap; }
+.e-dock .btn-ghost { background: #fff; color: var(--ink-strong); border: 1px solid var(--line-strong); }
+@media (prefers-reduced-motion: reduce) { .e-dock { transition: none; } }
+@media print { .e-dock { display: none; } }
+
+/* Navigation, labels, lists and running text stay in Onest, upright (only titles and figures use Bookman italic) */
+.site-nav a, .service-bar .nav-parent > a, .mega-links strong, .site-header .mega-links strong, .mega-group-title, .site-header .site-nav .mega-group-title,
+.process-num, .quick-guide-link, .to-top, .svc-num, .r-svc-num, .lede, .sec-intro, .r-intro .story, .tick-pills li, .tick-pills span,
+.r-member strong, .r-seal .r-seal-mid, .badge-text strong, .r-storage-lede, .r-abroad-links strong, .r-ticker-list a,
+.r-reviews .review-meta strong, .faq-grid > div:first-child p:not(.eyebrow), .house-ready-sub, .r-talk-note, .place-sub, .area-pill,
+.r-foot-brand .r-parent, .r-foot-contact a.r-big, .chat-launcher-text strong, .r-members-label, .house-split .town-pill, .trust-split-label,
+.talk-card strong {
+  font-family: var(--font-ui);
+  font-style: normal;
+}
+.rating-score, .feature-post-title, .split-title, .post-grid .card h3, .card-title, .r-svc-title, .r-step-word, .r-rating-score,
+.place-card h3, .house-pull-accent, .materials-panel-sizes h3, .talk-placeholder h3, .process-card h3 {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* The bar replaces the older full-width "Call us" strip on phones */
+.call-fab { display: none !important; }
+@media (max-width: 600px) {
+  .e-dock { left: 8px; right: 8px; bottom: 8px; transform: translateY(140%); justify-content: stretch; }
+  .e-dock.is-shown { transform: translateY(0); }
+  .e-dock .btn { flex: 1; justify-content: center; }
+  .chat-launcher { bottom: 84px !important; }
+}

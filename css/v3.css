@@ -1,0 +1,760 @@
+/* Rose Moving & Storage, v3 "cool breezy heritage".
+   Loads last. Retunes tokens and surfaces; does not invent new components.
+
+   The system:
+   - Ground: cool snow and alabaster. Violet only on hero, reviews and footer.
+   - Surfaces: snow + 1px light-grey hairline. No shadows. Amber is the brand
+     lift (service/photo card bottoms, hero choice offset).
+   - Type: Judson for headings, Poppins for UI. One body, one lede, shared card title.
+   - Space: generous section padding; same-tone neighbours collapse the top gap. */
+
+:root {
+  /* Cool grounds (override any warm parchment from earlier experiments) */
+  --snow: #F7F7F7;
+  --alabaster: #E8E8E8;
+  --paper: var(--snow);
+  --parchment: var(--alabaster);
+  --line: #DCDCDC;
+  --line-strong: #C8C8C8;
+  --muted: color-mix(in srgb, var(--violet) 76%, var(--snow));
+  --amber-tint: color-mix(in srgb, var(--amber) 18%, var(--snow));
+
+  /* Type scale */
+  --step-h1: clamp(2.75rem, 5.4vw, 4.5rem);
+  --step-h2: clamp(2rem, 3.4vw, 2.875rem);
+  --step-title: clamp(1.625rem, 2.4vw, 2rem);
+  --step-h3: 1.375rem;
+  --step-lede: clamp(1.15rem, 1.5vw, 1.3rem);
+  --step-body: 1.0625rem;
+  --step-small: 0.9rem;
+  --step-eyebrow: 0.75rem;
+
+  /* Space and shape */
+  --content: 1440px;
+  --section-y: clamp(80px, 10vw, 152px);
+  --head-gap: clamp(40px, 5vw, 64px);
+  --stack-offset: 10px;
+  --r-card: 20px;
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-lift: 0 0 0 0 transparent;
+  --shadow: var(--shadow-card);
+  --shadow-soft: var(--shadow-card);
+}
+
+/* ---------- Ground and rhythm ---------- */
+
+body { background: var(--snow); font-size: var(--step-body); line-height: 1.75; }
+.section--white { background: var(--snow); }
+.section--off { background: var(--alabaster); }
+.section--white + .section--white,
+.section--off + .section--off { padding-top: 0; }
+
+h2 { text-wrap: balance; letter-spacing: -0.01em; }
+h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ---------- Section heads ---------- */
+
+.sec-head { max-width: 720px; margin-bottom: var(--head-gap); }
+.wrap--prose > .sec-head--copy { max-width: none; width: 100%; }
+.wrap--prose > .sec-head--copy h2 .h-phrase { white-space: normal; }
+.sec-head h2 { margin-bottom: var(--s-2); }
+.sec-head h2:has(.h-phrase) { text-wrap: wrap; }
+.sec-head h2 .h-phrase { white-space: nowrap; }
+.sec-head h2.h-lines .h-phrase { display: block; }
+@media (max-width: 640px) {
+  .sec-head h2 .h-phrase:first-of-type { white-space: normal; }
+}
+.sec-head h3 { font-size: var(--step-lede); font-weight: 400; color: var(--muted); margin: 0 0 var(--s-2); }
+.sec-intro,
+.r-storage-lede,
+.talk-lead p:first-of-type,
+.faq-grid > div:first-child > p:not(.eyebrow) { font-size: var(--step-lede); line-height: 1.6; color: var(--muted); }
+
+/* Eyebrows: one size everywhere — quiet label with a scarlet diamond (amber on dark) */
+.eyebrow,
+.talk-kicker,
+.r-box .r-box-tag,
+.r-intro-eyebrow,
+.r-abroad .eyebrow,
+.r-storage .eyebrow,
+.sec-head .eyebrow,
+.site-header .mega-lead .eyebrow,
+.faq-grid .eyebrow,
+.utility .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: var(--step-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.eyebrow::before,
+.r-intro-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--scarlet);
+  transform: rotate(45deg);
+}
+.section--dark .eyebrow,
+.on-dark .eyebrow,
+.section--dark .r-intro-eyebrow,
+.on-dark .r-intro-eyebrow { color: var(--on-dark-muted); }
+.section--dark .eyebrow::before,
+.on-dark .eyebrow::before,
+.section--dark .r-intro-eyebrow::before,
+.on-dark .r-intro-eyebrow::before { background: var(--amber); }
+.talk-kicker,
+.r-box .r-box-tag { color: var(--scarlet-ink); }
+.talk-kicker::before,
+.r-box .r-box-tag::before { content: none; }
+
+.r-members-label {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-display);
+  font-size: var(--step-lede);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Body copy ---------- */
+
+.prose p,
+.history-intro p,
+.trust-columns p,
+.house-split p,
+.r-abroad p:not(.eyebrow),
+.talk-lead p,
+.r-storage p:not(.eyebrow):not(.r-storage-lede),
+.acc-panel-inner > div,
+.split p { font-size: var(--step-body); line-height: 1.75; }
+
+.photo-card p,
+.r-svc-line,
+.r-box p,
+.review-card blockquote p { font-size: 0.95rem; line-height: 1.65; }
+.photo-card-body { display: grid; gap: var(--s-1); align-content: start; }
+.photo-card-body h3,
+.photo-card-body p { margin: 0; }
+
+.r-box h3,
+.photo-card h3,
+.review-card h3,
+.r-reviews .review-card h3,
+.talk-card strong,
+.process-card h3,
+.benefit-card h3,
+.offer-card h3,
+.time-card h3,
+.prose h3,
+.history-intro h3,
+.hero-choice .talk-card strong,
+.r-step h3,
+.r-abroad-links strong,
+.r-ticker-list a { font-size: var(--step-h3); }
+
+.split-title,
+.house-ready-sub,
+.r-talk-note,
+.prose h2 { font-size: var(--step-title); }
+.sec-head > h2 { font-size: var(--step-h2); }
+
+.r-svc-num,
+.r-reviews .review-meta strong,
+.area-pill { font-size: 1.1rem; }
+.trust-split-label { font-size: var(--step-lede); }
+.history-pill { font-size: var(--step-small); }
+
+.split-copy p,
+.split-copy li,
+.stats-copy p,
+.section:not(.r-intro) .story p,
+.trust-split-copy p,
+.history-node p,
+.wrap--prose li { font-size: var(--step-body); }
+
+.acc-trigger,
+.r-stars { font-size: var(--step-body); }
+.r-adr { font-size: var(--step-small); }
+
+.r-step-word { font-size: var(--step-h2); }
+.r-rating-score,
+.r-stat dd,
+.r-stat-value { font-size: clamp(2.5rem, 4vw, 3.25rem); }
+
+/* ---------- Surfaces ---------- */
+
+.card,
+.town-card,
+.benefit-card,
+.offer-card,
+.time-card,
+.process-card,
+.enquiry,
+.form-card,
+.talk-card,
+.hero-choice .talk-card,
+.r-box {
+  background: var(--snow);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.talk-card:hover,
+.talk-card.is-on,
+.hero-choice .talk-card:hover,
+.hero-choice .talk-card.is-on { border-color: var(--line-strong); transform: none; box-shadow: none; }
+.talk-card.is-on { background: var(--amber-tint); }
+
+.enquiry.hero-choice,
+.js .enquiry.hero-choice,
+.js .enquiry.hero-choice.is-chosen { box-shadow: var(--stack-offset) var(--stack-offset) 0 var(--amber); }
+
+/* FAQs: editorial list, not boxed cards */
+.accordion { gap: 0; }
+.acc-item,
+.acc-item.is-open {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.acc-item:first-child { border-top: 1px solid var(--line); }
+.acc-trigger { padding-inline: 0; min-height: 72px; }
+.acc-trigger:focus-visible { border-radius: var(--r-sm); }
+.acc-panel-inner > div { padding: 0 0 var(--s-3); max-width: 64ch; }
+.acc-icon { background: transparent; border: 1px solid var(--line-strong); }
+.acc-icon span { background: var(--violet); }
+.acc-item.is-open .acc-icon { background: var(--violet); border-color: var(--violet); }
+
+.r-member {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---------- Storage band stays light ---------- */
+
+.r-storage h2 { color: var(--violet); }
+.r-storage p:not(.eyebrow):not(.r-storage-lede) { color: var(--muted); }
+.r-box li { color: var(--violet); }
+.r-box li::before { background: var(--scarlet); }
+.r-box p { color: var(--muted); }
+.r-chips li a,
+.r-chips li span { border-color: var(--line-strong); color: var(--violet); background: var(--snow); }
+.r-chips li a:hover { background: var(--amber); border-color: var(--amber); color: var(--violet); }
+.r-secure { border: 1px solid var(--line); }
+
+/* ---------- Bands and dividers ---------- */
+
+.r-ticker {
+  background: var(--alabaster);
+  color: var(--violet);
+  border-block: 1px solid var(--line);
+}
+
+.r-stats { border-color: var(--line); }
+.r-stat + .r-stat { border-color: var(--line); }
+.r-stat--rich { border-color: var(--line); }
+.r-stats--rich { border-color: var(--line); }
+
+.site-header { background: var(--snow); border-bottom: 1px solid var(--line); }
+.site-header.is-stuck { box-shadow: none; }
+
+/* Services, Areas and Moving abroad sit in the main row. Their menus still
+   drop as one panel under the whole header. */
+@media (min-width: 1080px) {
+  .site-nav,
+  .site-nav > ul > li.has-sub { position: static; }
+  .site-nav > ul {
+    width: max-content;
+    max-width: 100%;
+    gap: clamp(10px, 1.1vw, 22px);
+  }
+  .site-nav .has-sub .sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: var(--header-h);
+    color: var(--violet);
+  }
+  .site-nav .has-sub:hover > .nav-parent .sub-toggle svg,
+  .site-nav .has-sub:focus-within > .nav-parent .sub-toggle svg,
+  .site-nav .has-sub.is-open > .nav-parent .sub-toggle svg {
+    transform: rotate(180deg);
+  }
+  .site-nav .mega {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    gap: 28px;
+    align-items: start;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 30;
+    padding: var(--s-4) max(20px, calc((100% - var(--content)) / 2)) var(--s-5);
+    background: var(--snow);
+    border: 0;
+    border-top: 4px solid var(--amber);
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease), visibility var(--fast);
+  }
+  .site-nav .has-sub:hover > .mega,
+  .site-nav .has-sub:focus-within > .mega,
+  .site-nav .has-sub.is-open > .mega {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 31;
+    transform: none;
+  }
+  .site-nav .mega-links { grid-template-columns: 1fr 1fr; gap: 2px var(--s-3); }
+}
+
+.area-pill,
+.tick-pills li,
+.history-pill {
+  background: var(--snow);
+  border: 1px solid var(--line);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea { background: var(--snow); border-color: var(--line-strong); }
+
+/* ---------- Hero: thinner, less chrome ---------- */
+
+.r-hero { min-height: clamp(420px, 62vh, 640px); }
+@media (min-width: 720px) {
+  .r-hero--full .r-hero-media img { object-position: 82% center; }
+}
+.r-hero-seal { opacity: 0.55; transform: scale(0.9); }
+.r-hero-copy { padding-block: var(--s-8) var(--s-10); }
+@media (min-width: 800px) {
+  .r-hero-copy > *,
+  .r-hero-copy .lede {
+    width: 50%;
+    max-width: 50%;
+  }
+}
+.r-hero-actions { gap: var(--s-2); }
+.r-hero .crumbs { margin-bottom: var(--s-3); }
+/* Keep a soft overlap into the hero image, not over the CTAs */
+.enquiry-wrap { margin-top: calc(-1 * var(--s-6)); }
+
+/* Landing heroes share the same quieter density */
+.landing-hero,
+.r-landing { min-height: clamp(360px, 48vh, 520px); }
+
+/* Featured commercial cards: amber caption panel, no outline */
+.featured-cards { margin-top: var(--s-10); }
+.photo-card { border: 0; box-shadow: none; }
+.photo-card-body {
+  background: var(--amber);
+  color: var(--violet);
+  padding: var(--s-3) var(--s-3) var(--s-4);
+}
+.photo-card h3 { color: var(--violet); font-size: var(--step-h3); }
+.photo-card p { color: var(--violet); }
+
+/* Trust split stays left-aligned and airy */
+.trust-split { gap: var(--s-6); margin-bottom: var(--s-8); }
+@media (min-width: 900px) {
+  .trust-split { gap: var(--s-10); }
+}
+
+/* Story pairs: indoor/outdoor storage, house protect/support/nationwide */
+.storage-pair { display: grid; gap: var(--s-8); }
+.storage-pair .r-actions { margin-top: var(--s-3); }
+.storage-pair .r-stack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+  object-fit: cover;
+}
+.materials-panel {
+  display: grid;
+  gap: var(--s-4);
+  align-self: stretch;
+  padding: var(--s-4);
+  background: var(--snow);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+.materials-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.materials-panel li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--violet);
+  line-height: 1.45;
+}
+.materials-panel li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--scarlet);
+  transform: rotate(45deg);
+}
+.materials-panel-sizes {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+.materials-panel-sizes h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-h3);
+  color: var(--violet);
+}
+@media (min-width: 800px) {
+  .storage-pair { gap: var(--s-10); }
+}
+
+/* Launceston opening: heading and sentence on the left, a column of pills on the right */
+.expect-split { margin-bottom: 0; align-items: start; }
+.stats-lead { margin-bottom: var(--s-8); }
+.expect-split h2 { margin: 0 0 var(--s-2); text-align: left; text-wrap: balance; }
+.expect-split h2:has(.h-phrase) { text-wrap: wrap; }
+.expect-split h2 .h-phrase { white-space: nowrap; }
+@media (max-width: 640px) {
+  .expect-split h2 .h-phrase:first-of-type { white-space: normal; }
+}
+@media (min-width: 900px) {
+  .expect-split:has(.tick-pills) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .expect-split:not(:has(.tick-pills)) { grid-template-columns: 1fr; }
+}
+.expect-split > * { min-width: 0; }
+.expect-split .tick-pills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-1);
+  width: 100%;
+}
+.expect-split .tick-pills li {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 18px 12px 14px;
+  border-radius: 15px;
+  line-height: 1.35;
+}
+
+/* Tick pills inside story splits: one column, no diamond bullets from .house-split li */
+.house-split .tick-pills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-1);
+  width: 100%;
+  margin-top: var(--s-3);
+  list-style: none;
+}
+.house-split .tick-pills li {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 18px 12px 14px;
+  margin: 0;
+  border-radius: 15px;
+  line-height: 1.35;
+}
+.house-split .tick-pills li::before { content: none; }
+
+/* Body photos beside a text column share the lorry photo's 4:3 frame. */
+.house-split > .r-stack,
+.r-split > .r-stack,
+.r-storage-figure .r-stack,
+.help-split .help-photo {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+}
+.storage-pair .r-stack img,
+.house-split > .r-stack img,
+.r-split > .r-stack img,
+.r-storage-figure .r-stack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.house-split > .r-photo-placeholder > span {
+  aspect-ratio: auto;
+  min-height: 0;
+  height: 100%;
+}
+@media (min-width: 1024px) {
+  .r-storage .r-split,
+  .r-abroad .r-split { grid-template-columns: 1fr 1fr; }
+}
+.r-abroad .r-stack,
+.r-storage-figure .r-stack,
+.r-photoband .r-stack {
+  max-width: none;
+  max-height: none;
+}
+.town-areas { margin-top: var(--s-8); }
+.town-areas:first-child { margin-top: 0; }
+.house-split > .tick-pills,
+.house-split > .town-pills { margin: 0; align-self: center; }
+.house-split .tick-pills--fit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+}
+.house-split .tick-pills--fit li {
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--r-pill);
+}
+.town-pills-lead {
+  margin: 0 0 var(--s-2);
+  color: var(--violet);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.town-pill-group + .town-pill-group { margin-top: var(--s-4); }
+.house-split .town-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.house-split .town-pills-list > li {
+  position: static;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.house-split .town-pills-list > li::before { content: none; }
+.house-split .town-pills-break {
+  flex-basis: 100%;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+.house-split .town-pills-break::before { content: none; }
+.house-split .town-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  margin: 0;
+  padding: 12px 22px;
+  background: var(--snow);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--violet);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.house-split .town-pill::before { content: none; }
+a.town-pill { text-decoration: none; }
+a.town-pill:hover { border-color: var(--scarlet); color: var(--scarlet-ink); }
+.town-pill-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--scarlet);
+  transform: rotate(45deg);
+}
+@media (max-width: 719px) {
+  .house-split .town-pills-break { display: none; }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 719px) {
+  :root { --section-y: 72px; --head-gap: 36px; }
+  .acc-trigger { min-height: 64px; }
+  .r-hero { min-height: 70vh; }
+  .r-hero-media img { object-position: center center; }
+  .r-hero-seal { display: none; }
+  .history-node {
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+    background: var(--snow);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    padding: 0;
+  }
+  .history-photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1400 / 809;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .history-node p { padding: var(--s-4); }
+}
+
+/* Moving abroad menu (16 Nov 2026): its two destinations as matching photo cards, so they fill the panel and
+   look alike whether or not the pointer is over one. Phones keep the plain list. */
+.site-header .mega-links--photos { grid-template-columns: 1fr 1fr; gap: var(--s-3); align-content: start; }
+.site-header .mega-links--photos a { display: flex; flex-direction: column; height: 100%; padding: 0 0 14px; overflow: hidden; border: 1px solid rgba(22, 21, 46, 0.12); border-radius: 12px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.site-header .mega-links--photos img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 280; object-fit: cover; margin-bottom: 10px; }
+.site-header .mega-links--photos strong, .site-header .mega-links--photos span { padding-inline: 14px; }
+.site-header .mega-links--photos a:hover, .site-header .mega-links--photos a:focus-visible { background: #fff; border-color: var(--amber); box-shadow: 0 6px 18px rgba(22, 21, 46, 0.12); }
+.site-header .mega-links--photos a[aria-current] { box-shadow: inset 0 -3px 0 var(--amber); }
+@media (max-width: 1079px) {
+  .site-nav .mega-links--photos { grid-template-columns: 1fr; gap: 2px; }
+  .site-nav .mega-links--photos a { border: 0; padding: 10px 12px; background: none; }
+  .site-nav .mega-links--photos img { display: none; }
+  .site-nav .mega-links--photos strong, .site-nav .mega-links--photos span { padding-inline: 0; }
+}
+
+.about-services { margin-top: 0; }
+
+/* Lone heading and body: 70% of the 1440 content width, copy centred. */
+.wrap--prose,
+.wrap.country-intro,
+.wrap.history-intro,
+.history-rail-wrap {
+  width: min(calc(var(--content) * 0.7), calc((100% - 2 * var(--gutter)) * 0.7));
+  max-width: none;
+  margin-inline: auto;
+}
+.wrap--prose > .sec-head,
+.wrap--prose > .sec-head--copy,
+.country-intro > .sec-head,
+.history-intro .sec-head { max-width: none; width: 100%; }
+.wrap--prose > .prose,
+.wrap--prose > .history-intro { max-width: none; width: 100%; }
+.wrap--prose p,
+.country-intro > p,
+.wrap.history-intro p { text-wrap: balance; }
+.country-intro > p { max-width: none; text-align: center; }
+.history-intro,
+.history-intro p { text-align: center; }
+@media (max-width: 719px) {
+  .wrap--prose,
+  .wrap.country-intro,
+  .wrap.history-intro,
+  .history-rail-wrap {
+    width: min(var(--content), calc(100% - 2 * var(--gutter)));
+    max-width: none;
+  }
+  .house-ready,
+  .talk-lead,
+  .stats-copy,
+  .stats-blocks > p,
+  .faq-cat-head,
+  .sec-head,
+  .sec-head--center .sec-intro {
+    width: 100%;
+    max-width: none;
+  }
+  .wrap--prose,
+  .wrap--prose h2,
+  .wrap--prose h3,
+  .wrap--prose p,
+  .wrap--prose .prose,
+  .wrap--prose .history-intro,
+  .wrap--prose.prose,
+  .wrap--prose.history-intro,
+  .history-intro,
+  .history-intro p,
+  .history-intro h2,
+  .history-intro h3,
+  .history-intro .sec-head,
+  .history-intro .sec-head h2,
+  .country-intro,
+  .country-intro > p,
+  .sec-head--center,
+  .sec-head--center h2,
+  .sec-head--center .sec-intro,
+  .story--center,
+  .story--center p,
+  .place-band > p,
+  .stats-copy,
+  .stats-blocks > p,
+  .talk-lead,
+  .talk-lead h3,
+  .talk-lead p,
+  .house-ready,
+  .faq-cat-head,
+  .r-step,
+  .r-members-label,
+  .trust-customers-label,
+  .r-intro-eyebrow,
+  .r-talk-foot,
+  .r-talk-note,
+  .r-adr,
+  .house-services-copy,
+  .house-services-copy p,
+  .sec-foot,
+  .members,
+  .charity,
+  .charity .lede,
+  .split-note,
+  .talk-address,
+  .offer-actions {
+    text-align: left;
+  }
+  .r-talk-foot { justify-items: start; }
+  .house-services-copy,
+  .r-talk-foot,
+  .r-adr { width: 100%; max-width: none; }
+  .wrap--prose ul { width: 100%; margin-inline: 0; }
+}
+@media (min-width: 720px) {
+  .history-rail-wrap { margin-inline: auto; }
+  .history-photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1400 / 809;
+  }
+}
+
+/* Home page storage band (feedback, 18 Nov 2026): its first line matches the line below it (same font, size
+   and spacing) instead of the serif lead-in style. Only this band; other pages keep their lead-ins. */
+.r-storage .r-storage-lede { font-family: inherit; font-size: var(--step-body); line-height: 1.75; }
+
+/* Links to a section of a page (e.g. the home page storage buttons to /storage/#story-2) stop with the heading
+   just below the sticky menu, not hidden under it. Position only; nothing looks different. */
+.house-split-copy h2[id] { scroll-margin-top: 170px; }
+
+/* Phones: long heading phrases and long area names wrap instead of pushing the page wider than the screen
+   (Commercial removals, Barnstaple, Okehampton, Tavistock and Launceston scrolled sideways at 375px). */
+@media (max-width: 600px) {
+  .sec-head h2 .h-phrase, .expect-split h2 .h-phrase { white-space: normal; }
+  .house-split .town-pill { white-space: normal; line-height: 1.3; }
+}
