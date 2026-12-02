@@ -429,7 +429,7 @@
     }
 
     function pageSize() {
-      return columns() * 2;
+      return columns() * 4;
     }
 
     function readParams() {
