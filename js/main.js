@@ -1854,6 +1854,66 @@
     });
   });
 
+  /* The forms on the quote pages: the same checks and sending as "Fill in a form", with the page's own fields in the message. */
+  document.querySelectorAll("[data-quote-request]").forEach(function (qr) {
+    var qrSummary = qr.querySelector("[data-qr-summary]");
+    var qrSuccess = qr.parentNode.querySelector("[data-qr-success]");
+    function qrError(name, message) {
+      var field = qr.elements[name].closest(".field");
+      var line = field.querySelector(".field-error");
+      field.classList.toggle("is-invalid", !!message);
+      qr.elements[name].setAttribute("aria-invalid", message ? "true" : "false");
+      if (line) line.textContent = message;
+      return !message;
+    }
+    qr.addEventListener("submit", function (event) {
+      event.preventDefault();
+      function value(name) { return qr.elements[name].value.trim(); }
+      function qrDone(message) {
+        qr.hidden = true;
+        qrSuccess.hidden = false;
+        qrSuccess.querySelector("[data-qr-copy]").textContent = message;
+        qrSuccess.focus();
+      }
+      if (value("company_website")) { qrDone(""); return; }
+      var ok = [
+        qrError("first_name", value("first_name") ? "" : "Enter your first name."),
+        qrError("last_name", value("last_name") ? "" : "Enter your last name."),
+        qrError("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email")) ? "" : "Enter an email address."),
+        qrError("phone", value("phone").replace(/\D/g, "").length >= 10 ? "" : "Enter a phone number."),
+        qr.elements.moving_from ? qrError("moving_from", value("moving_from") ? "" : "Enter where you are moving from.") : true,
+        qr.elements.moving_to ? qrError("moving_to", value("moving_to") ? "" : "Enter where you are moving to.") : true,
+        qrError("consent", qr.elements.consent.checked ? "" : "Tick the box so we can contact you.")
+      ].every(Boolean);
+      qrSummary.hidden = ok;
+      if (!ok) {
+        var bad = qr.querySelector(".is-invalid input, .is-invalid select, .is-invalid textarea");
+        if (bad) bad.focus();
+        return;
+      }
+      var lines = [];
+      qr.querySelectorAll("[data-qr-extra]").forEach(function (el) {
+        var v = el.type === "checkbox" ? (el.checked ? "Yes" : "No") : el.value.trim();
+        if (v) lines.push(el.getAttribute("data-qr-extra").replace(/\*/g, "") + ": " + v);
+      });
+      if (qr.elements.title && qr.elements.title.value) lines.unshift("Title: " + qr.elements.title.value);
+      var data = withSource({
+        first_name: value("first_name"), last_name: value("last_name"), email: value("email"), phone: value("phone"),
+        topic: qr.getAttribute("data-topic"), message: lines.join("\n"), consent: true, page: location.pathname
+      }, "quote_page");
+      if (DEMO) { qrDone(DEMO_THANKS); return; }
+      var send = qr.querySelector("[type='submit']");
+      if (send) send.disabled = true;
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(function (res) {
+        if (!res.ok) throw new Error("Request failed");
+        if (typeof track === "function") track("generate_lead", { method: "quote_page", move_type: data.topic });
+        qrDone("Thank you. We have your request and will call you.");
+      }).catch(function () {
+        qrDone("We could not send the form just now. Please call 01489 854875 or email hq@whiteandcompany.co.uk.");
+      });
+    });
+  });
+
   /* AI chat in the office's enquiry record (the FutureNet Dashboard). The chats
      (SmartAI: the pop-up in the footer and the one on the page) say each message
      on the page; this watches them and sends, through /chat-dashboard.php:
