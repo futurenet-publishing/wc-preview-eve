@@ -189,3 +189,6 @@ h3 { line-height: 1.25; }
 .e-pin:hover .e-pin-halo, .e-pin:focus-visible .e-pin-halo { opacity: 0.2; }
 .e-pin:hover .e-pin-shape, .e-pin:focus-visible .e-pin-shape { fill: var(--ink-strong); }
 .e-form-band a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Header button stays on one line now the menu has "Articles" (4 December 2026). */
+.header-cta { white-space: nowrap; }
